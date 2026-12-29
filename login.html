@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athlete Login & CSV Registration | ApexCombine AI</title>
+  <meta name="description" content="Secure login and athlete registration portal. Register your name into the verified CSV athlete directory and access real-time sports kinematics telemetry.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2300ff87'/><polygon points='40,30 75,50 40,70' fill='%23080c14'/></svg>">
+</head>
+<body>
+  <div class="app-wrapper mode-widescreen">
+    <!-- Top Global Header -->
+    <header class="top-navbar">
+      <div class="brand-section">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem; color: inherit;">
+          <div class="brand-logo-mark">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              ApexCombine <span style="color: var(--neon-green)">AI</span>
+              <span class="brand-badge">CSV Athlete Registry</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Header Center Status -->
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="pulsing-ai-beacon"></span>
+        <span style="font-size: 0.78rem; font-weight: 600; color: var(--neon-green);" id="csvStatusBadge">
+          CSV Sync: Active (users.csv)
+        </span>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <a href="index.html" class="btn-secondary" style="text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 0.82rem; padding: 6px 14px;">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          Launch Combine Lab
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="auth-page-container">
+      
+      <!-- Hero Title -->
+      <div class="auth-hero-banner">
+        <span class="hero-tag" style="color: var(--neon-cyan)">SECURE ATHLETE ONBOARDING & CSV TELEMETRY</span>
+        <h1 class="auth-hero-title">Athlete Combine Access & CSV Registry</h1>
+        <p class="auth-hero-subtitle">
+          Register new athletes to instantly log their name, bio-kinetics, and telemetry into our verified CSV records. Every user receives a permanent row in <code style="color: var(--neon-green); font-size: 0.95em;">users.csv</code> and a personalized athlete dossier.
+        </p>
+      </div>
+
+      <!-- Auth Main Box -->
+      <div class="auth-card-shell">
+        
+        <!-- Tabs (Register vs Login) -->
+        <div class="auth-tabs-nav" id="authTabsNav">
+          <button class="auth-tab-btn active" id="tabBtnRegister" type="button">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Register New Athlete
+          </button>
+          <button class="auth-tab-btn" id="tabBtnLogin" type="button">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            Athlete Sign In
+          </button>
+        </div>
+
+        <!-- ================= FORM 1: REGISTER NEW ATHLETE (SAVES NAME IN CSV) ================= -->
+        <form id="registerForm" novalidate>
+          
+          <div class="csv-highlight-box">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <div class="csv-highlight-text">
+              <strong>Automatic CSV Serialization:</strong> Registering will automatically store the athlete's <strong>Full Name</strong> and profile in <code style="color: var(--neon-green);">data/users.csv</code> and generate an individual telemetry CSV.
+            </div>
+          </div>
+
+          <!-- Full Name Field (Crucial for CSV) -->
+          <div class="form-group">
+            <label class="form-label" for="regFullName">
+              <span>Athlete Full Name <span style="color: var(--neon-red)">*</span></span>
+              <span class="form-label-hint">Stored in CSV row</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <input type="text" id="regFullName" class="form-input" placeholder="e.g. Maya Lin or Carlos Ramirez" required autocomplete="name">
+            </div>
+          </div>
+
+          <!-- Email / Contact -->
+          <div class="form-group">
+            <label class="form-label" for="regEmail">
+              <span>Email Address</span>
+              <span class="form-label-hint">For Athlete ID</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" id="regEmail" class="form-input" placeholder="athlete@example.com" autocomplete="email">
+            </div>
+          </div>
+
+          <!-- Sport & Age (2 Columns) -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="regSport">Primary Sport / Discipline</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.46.04-.92.1-1.36.98 1.37 2.58 2.26 4.4 2.26 2.98 0 5.4-2.42 5.4-5.4 0-.46-.06-.91-.17-1.33C14.88 6.4 16.36 7 18 7c.46 0 .9-.05 1.33-.14C19.78 8.44 20 10.18 20 12c0 4.41-3.59 8-8 8z"/></svg>
+                <select id="regSport" class="form-select">
+                  <option value="Track & Field / Athletics">Track & Field / Athletics</option>
+                  <option value="Football (Soccer)">Football (Soccer)</option>
+                  <option value="Basketball">Basketball</option>
+                  <option value="American Football">American Football</option>
+                  <option value="Combat Sports / MMA">Combat Sports / MMA</option>
+                  <option value="CrossFit / Strength">CrossFit / Strength</option>
+                  <option value="Swimming">Swimming</option>
+                  <option value="Tennis / Badminton">Tennis / Badminton</option>
+                  <option value="General Athleticism">General Athleticism</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regAge">Age & Gender</label>
+              <div style="display: grid; grid-template-columns: 80px 1fr; gap: 8px;">
+                <input type="number" id="regAge" class="form-input" style="padding-left: 12px;" min="10" max="65" value="18" placeholder="Age">
+                <select id="regGender" class="form-select" style="padding-left: 12px;">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-Binary">Non-Binary</option>
+                  <option value="Athlete">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                <input type="password" id="regPassword" class="form-input" placeholder="••••••••" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPasswordConfirm">Confirm Password</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                <input type="password" id="regPasswordConfirm" class="form-input" placeholder="••••••••" autocomplete="new-password">
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit-auth" id="btnRegisterSubmit">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            Create Athlete Account & Store Name in CSV
+          </button>
+        </form>
+
+        <!-- ================= FORM 2: ATHLETE SIGN IN ================= -->
+        <form id="loginForm" style="display: none;" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginIdentifier">
+              <span>Athlete Name, Email, or ID</span>
+              <span class="form-label-hint">From users.csv</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <input type="text" id="loginIdentifier" class="form-input" placeholder="e.g. Priya Sharma or APX-84920" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">
+              <span>Security Password</span>
+            </label>
+            <div class="input-wrapper">
+              <svg class="input-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" autocomplete="current-password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-auth" id="btnLoginSubmit">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>
+            Sign In to Combine Lab
+          </button>
+
+          <!-- Quick Demo Selector -->
+          <div class="quick-login-strip">
+            <div class="quick-login-title">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Quick Test Demo Athletes (Pre-loaded from users.csv)
+            </div>
+            <div class="quick-chips-grid">
+              <div class="athlete-quick-chip" data-name="Priya Sharma" data-id="APX-84920">
+                <div class="athlete-chip-avatar">PS</div>
+                <div class="athlete-chip-info">
+                  <div class="athlete-chip-name">Priya Sharma</div>
+                  <div class="athlete-chip-sport">Track & Field • 94 Score</div>
+                </div>
+              </div>
+              <div class="athlete-quick-chip" data-name="Marcus Adebayo" data-id="APX-79314">
+                <div class="athlete-chip-avatar" style="background: linear-gradient(135deg, var(--neon-cyan), #0077ff); color: #fff;">MA</div>
+                <div class="athlete-chip-info">
+                  <div class="athlete-chip-name">Marcus Adebayo</div>
+                  <div class="athlete-chip-sport">Football (Soccer) • 96 Score</div>
+                </div>
+              </div>
+              <div class="athlete-quick-chip" data-name="Thiago Silva Santos" data-id="APX-62180">
+                <div class="athlete-chip-avatar">TS</div>
+                <div class="athlete-chip-info">
+                  <div class="athlete-chip-name">Thiago Silva</div>
+                  <div class="athlete-chip-sport">Football (Soccer) • 91 Score</div>
+                </div>
+              </div>
+              <div class="athlete-quick-chip" data-name="Kofi Mensah" data-id="APX-51290">
+                <div class="athlete-chip-avatar" style="background: linear-gradient(135deg, var(--neon-gold), #ff8800); color: #080c14;">KM</div>
+                <div class="athlete-chip-info">
+                  <div class="athlete-chip-name">Kofi Mensah</div>
+                  <div class="athlete-chip-sport">Basketball • 93 Score</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- ================= REGISTRATION SUCCESS CARD ================= -->
+        <div class="reg-success-card" id="regSuccessCard">
+          <div class="success-badge-icon">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+          </div>
+          <span class="success-athlete-id-pill" id="successAthleteId">APX-00000</span>
+          <h2 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.4rem; color: #fff;" id="successAthleteName">
+            New Athlete Registered
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;" id="successStatusMsg">
+            Name successfully serialized and stored into <code style="color: var(--neon-green)">data/users.csv</code>.
+          </p>
+
+          <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1.5rem; font-size: 0.8rem; text-align: left;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="color: var(--text-muted);">Master CSV:</span>
+              <span style="color: var(--neon-green); font-weight: 700;">data/users.csv (Row Updated)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="color: var(--text-muted);">Personal Athlete CSV:</span>
+              <span style="color: var(--neon-cyan); font-weight: 700;" id="successIndividualCsvName">athlete_profile.csv</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Combine Access:</span>
+              <span style="color: #fff; font-weight: 700;">Full Kinematics Telemetry Granted</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <button class="btn-submit-auth" id="btnLaunchCombineAsUser">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span id="btnLaunchLabel">Launch Combine Studio as Athlete</span>
+            </button>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+              <button class="btn-secondary" id="btnDownloadUserDossierCsv" style="font-size: 0.78rem; padding: 10px;">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                Download Athlete CSV
+              </button>
+              <button class="btn-secondary" id="btnDownloadUpdatedMasterCsv" style="font-size: 0.78rem; padding: 10px;">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                Download users.csv
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= REGISTERED ATHLETES CSV VAULT (LIVE DATABASE) ================= -->
+      <section class="vault-section" id="csvVaultSection">
+        <div class="vault-header-row">
+          <div>
+            <div class="vault-title">
+              <svg width="24" height="24" fill="currentColor" style="color: var(--neon-green);" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              Registered Athletes CSV Master Directory (<code style="color: var(--neon-green)">users.csv</code>)
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">
+              Every newly registered user's name and athletic profile is stored here in the CSV database.
+            </p>
+          </div>
+
+          <div class="vault-actions-group">
+            <div class="input-wrapper" style="width: 200px;">
+              <svg class="input-icon" style="width: 14px; height: 14px; left: 10px;" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="vaultSearchInput" class="form-input" style="padding: 7px 10px 7px 32px; font-size: 0.8rem;" placeholder="Filter by Name / Sport...">
+            </div>
+            <button class="btn-primary-glow" id="btnDownloadMasterCsvTop" style="font-size: 0.8rem; padding: 7px 16px;">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Download users.csv
+            </button>
+            <button class="btn-secondary" id="btnRefreshVault" title="Refresh Table" style="font-size: 0.8rem; padding: 7px 12px;">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="vault-table-container">
+          <table class="vault-table" id="vaultTable">
+            <thead>
+              <tr>
+                <th>Athlete ID</th>
+                <th>Full Name (In CSV)</th>
+                <th>Sport / Discipline</th>
+                <th>Age / Gender</th>
+                <th>Registration Date</th>
+                <th>Sessions</th>
+                <th>Best Score</th>
+                <th style="text-align: right;">CSV Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vaultTableBody">
+              <!-- Dynamically populated from users.csv & localStorage -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/login-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexCombine AI | Sports Kinematics & Excel Telemetry Reports</title>
+  <meta name="description" content="AI-powered mobile platform turning any smartphone into an Olympic-grade athletic assessment lab. Real-time exercise kinematics, telemetry graphs, and Excel session reporting.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2300ff87'/><polygon points='40,30 75,50 40,70' fill='%23080c14'/></svg>">
+</head>
+<body>
+  <div class="app-wrapper mode-widescreen" id="appWrapper">
+    <!-- Top Global Header -->
+    <header class="top-navbar">
+      <div class="brand-section">
+        <div class="brand-logo-mark">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            ApexCombine <span style="color: var(--neon-green)">AI</span>
+            <span class="brand-badge">Kinematic Telemetry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Combine Studio, Analytics & Athlete Portal/CSV) -->
+      <nav class="nav-links" id="mainNav">
+        <button class="nav-tab-btn active" data-tab="combine-studio" id="navStudioBtn">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+          Combine Studio
+        </button>
+        <button class="nav-tab-btn" data-tab="analytics-reports" id="navReportsBtn">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          Analytics & Excel Reports
+        </button>
+        <a href="login.html" class="nav-tab-btn" id="navLoginPortalBtn" style="text-decoration: none;">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          Athlete Portal & CSV
+        </a>
+      </nav>
+
+      <!-- Right Header Actions (Profile, Mute & Device Toggle) -->
+      <div class="nav-actions">
+        <!-- Athlete Profile Badge (Links to login/register) -->
+        <a href="login.html" class="athlete-nav-profile" id="athleteNavProfile" title="Athlete Profile & CSV Records (Click to Switch/Register)">
+          <div class="nav-avatar-circle" id="navAvatarInitials">PS</div>
+          <div class="nav-athlete-info">
+            <div class="nav-athlete-name" id="navAthleteName">Priya Sharma</div>
+            <div class="nav-athlete-badge" id="navAthleteBadge">APX-84920</div>
+          </div>
+        </a>
+
+        <button class="icon-button" id="soundToggleBtn" title="Toggle Audio Sound FX">
+          <svg id="soundOnIcon" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+
+        <!-- Viewport Switcher -->
+        <div class="device-toggle-pill">
+          <div class="toggle-option active" id="viewModeDesktop" title="Full Workstation View">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 12H3V4h18v10z"/></svg>
+            Desktop
+          </div>
+          <div class="toggle-option" id="viewModeMobile" title="Mobile Phone Simulator">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+            Mobile
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport Shell -->
+    <main class="device-viewport">
+      <div class="mobile-frame-container">
+        <!-- Hardware Accents for Mobile Mode -->
+        <div class="mobile-dynamic-island">
+          <div class="island-camera-dot"></div>
+          <div class="island-sensor-dot"></div>
+        </div>
+        <div class="mobile-status-bar">
+          <span>9:41</span>
+          <span style="font-size: 0.7rem; color: var(--neon-green)">5G • 100%</span>
+        </div>
+
+        <!-- Scrollable App Content -->
+        <div class="screen-scroll-body">
+
+          <!-- ==================== VIEW 1: COMBINE STUDIO ==================== -->
+          <section class="view-section active" id="view-combine-studio">
+            <!-- Hero Banner Card -->
+            <div class="hero-statement-card">
+              <img src="assets/hero_banner.jpg" alt="AI Sports Combine Arena" class="hero-banner-img">
+              <div class="hero-overlay-content">
+                <div class="hero-tag">DEMOCRATIZING SPORTS TALENT ASSESSMENT</div>
+                <h1 class="hero-title">Olympic-Grade Combine via Smartphone Camera</h1>
+                <p class="hero-subtitle">Real-time kinematic AI estimates explosive jump power, push-up depth, sprint cadence, and generates detailed Excel reports.</p>
+              </div>
+            </div>
+
+            <!-- Drill Selector Strip (6 Drills: Jump, Squat, Push-Ups, Sprint, Shuttle, Auto-Detect) -->
+            <div class="drill-selector-strip" id="drillSelectorStrip">
+              <div class="drill-card-btn active" data-drill="vertical_jump" id="drillBtnJump">
+                <svg class="drill-btn-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+                <div class="drill-btn-name">Vertical Jump</div>
+                <div class="drill-btn-target">Flight & Power</div>
+              </div>
+
+              <div class="drill-card-btn" data-drill="deep_squat" id="drillBtnSquat">
+                <svg class="drill-btn-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+                <div class="drill-btn-name">Deep Squat</div>
+                <div class="drill-btn-target">Knee Valgus & Depth</div>
+              </div>
+
+              <div class="drill-card-btn" data-drill="push_ups" id="drillBtnPushup">
+                <svg class="drill-btn-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-18 0h8v-2H2v2zm19.8-7.6l-2.4-4c-.4-.6-1-1-1.7-1H13c-.6 0-1.1.3-1.5.8L9 10.2 6.8 8H2v2h3.2l2.6 2.6c.4.4.9.6 1.4.6h4.6l1.8 3H2v2h15.2c1.1 0 2.1-.6 2.6-1.6l2-3.4c.5-.9.4-2-.2-2.8z"/></svg>
+                <div class="drill-btn-name">Push-Ups</div>
+                <div class="drill-btn-target">Elbow Depth & Core</div>
+              </div>
+
+              <div class="drill-card-btn" data-drill="sprint_cadence" id="drillBtnSprint">
+                <svg class="drill-btn-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L5 8.3V13h2V9.6l1.8-.7-1.9 9.5 2.9.99z"/></svg>
+                <div class="drill-btn-name">Sprint Cadence</div>
+                <div class="drill-btn-target">Steps/Min & Drive</div>
+              </div>
+
+              <div class="drill-card-btn" data-drill="shuttle_agility" id="drillBtnShuttle">
+                <svg class="drill-btn-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                <div class="drill-btn-name">5-10-5 Shuttle</div>
+                <div class="drill-btn-target">Lateral Decel</div>
+              </div>
+
+              <div class="drill-card-btn" data-drill="auto_detect" id="drillBtnAuto">
+                <svg class="drill-btn-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                <div class="drill-btn-name">Auto-Detect AI</div>
+                <div class="drill-btn-target">Direct Detection</div>
+              </div>
+            </div>
+
+            <!-- Kinetic Video Stage Card -->
+            <div class="stage-card">
+              <div class="stage-viewport-wrapper">
+                <video id="cameraVideo" playsinline muted></video>
+                <img id="pythonStreamImg" alt="Live Python AI Webcam Stream" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 2; background: #080c14;" />
+                <canvas id="combineCanvas"></canvas>
+                <!-- Floating Switch Camera button — always visible overlay when camera is active (mobile-friendly) -->
+                <button id="btnFloatSwitchCam" title="Flip Camera (front / rear)" style="display:none; position:absolute; top:10px; right:10px; z-index:10; background:rgba(0,0,0,0.6); border:1px solid rgba(0,255,180,0.5); border-radius:50%; width:44px; height:44px; color:#00ffb4; cursor:pointer; align-items:center; justify-content:center; padding:0;">
+                  <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-10 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.95-1.76-.71.71A5.95 5.95 0 0 0 10 13c-.65 0-1.27.1-1.86.3l-.82-1.57C8.73 11.27 9.35 11 10 11c1.33 0 2.53.52 3.41 1.36l.54-.54V14h-1.76l1.76-1.76zM7.05 14.76l.71-.71A5.95 5.95 0 0 0 10 15c.65 0 1.27-.1 1.86-.3l.82 1.57C12.27 16.73 11.65 17 11 17c-1.33 0-2.53-.52-3.41-1.36l-.54.54V14h1.76L7.05 14.76z"/></svg>
+                </button>
+              </div>
+
+              <!-- Stage Controls Bar -->
+              <div class="stage-controls-bar">
+                <div class="input-source-group">
+                  <button class="source-btn active" id="btnSourceSim">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                    AI Combine Demo
+                  </button>
+                  <button class="source-btn" id="btnSourceCamera">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M9.4 10.5l4.77-8.26C13.47 2.09 12.75 2 12 2c-2.4 0-4.6.87-6.3 2.33l3.7 6.17zM21.77 11.23l-4.7-8.14C18.8 4.33 20 6.02 20.61 8c.28.91.39 1.87.39 2.87 0 .12 0 .24-.01.36h.78zM14.5 12c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5zM2.23 12.77l4.7 8.14C5.2 19.67 4 17.98 3.39 16c-.28-.91-.39-1.87-.39-2.87 0-.12 0-.24.01-.36H2.23zM9.5 13.5l-4.77 8.26C5.53 21.91 6.25 22 7 22c2.4 0 4.6-.87 6.3-2.33l-3.8-6.17z"/></svg>
+                    Live Webcam (Python AI)
+                  </button>
+                  <button class="source-btn" id="btnSwitchCam" style="display: none;" title="Toggle Camera Index (0 / 1)">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                    Switch Cam
+                  </button>
+                  <label class="source-btn" style="cursor: pointer;">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                    Upload Video
+                    <input type="file" id="videoFileInput" accept="video/*" style="display: none;">
+                  </label>
+                  <div id="cameraStatusPill" style="display: none; font-size: 0.72rem; padding: 4px 10px; border-radius: 9999px; background: rgba(0, 255, 135, 0.12); color: var(--neon-green); border: 1px solid rgba(0, 255, 135, 0.3); font-weight: 600; align-items: center; gap: 6px;">
+                    <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--neon-green); display: inline-block;"></span>
+                    Python AI Tracking
+                  </div>
+                </div>
+
+                <div class="action-cta-group">
+                  <button class="btn-primary-glow" id="btnStartDrill">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    Start Assessment Drill
+                  </button>
+                  <button class="btn-secondary" id="btnResetDrill">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Telemetry KPI Grid -->
+            <div class="telemetry-grid">
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Joint Flexion Angle</span>
+                  <span class="kpi-badge" id="kpiAngleBadge">Optimal Depth</span>
+                </div>
+                <div class="kpi-val" id="kpiLiveAngle">174°</div>
+                <div class="kpi-sub" id="kpiAngleSub">Target: &lt; 95° Flexion</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label" id="kpiMainLabel">Peak Vertical Leap</span>
+                  <span class="kpi-badge">Top 3%</span>
+                </div>
+                <div class="kpi-val" id="kpiMainVal" style="color: var(--neon-green)">31.8"</div>
+                <div class="kpi-sub" id="kpiMainSub">80.8 cm (Flight: 642ms)</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Form Symmetry</span>
+                  <span class="kpi-badge">Verified</span>
+                </div>
+                <div class="kpi-val" id="kpiSymmetry">98.4%</div>
+                <div class="kpi-sub">L/R Limb Balance</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Core Line & Injury Risk</span>
+                  <span class="kpi-badge" style="color: var(--neon-cyan)">Optimal</span>
+                </div>
+                <div class="kpi-val" id="kpiInjuryRisk">0.8°</div>
+                <div class="kpi-sub">Minimal Joint Deviation</div>
+              </div>
+            </div>
+
+            <!-- Post-Drill Assessment Completed Card -->
+            <div class="result-card-banner" id="drillResultBanner">
+              <div class="result-meta-row">
+                <div>
+                  <span class="hero-tag" style="color: var(--neon-green)">COMBINE ASSESSMENT REPORT GENERATED</span>
+                  <h3 style="font-family: var(--font-heading); font-size: 1.3rem;" id="resDrillTitle">Vertical Jump Assessment Complete</h3>
+                </div>
+                <div class="result-score-highlight">
+                  <span class="combine-big-num" id="resCombineScore">94</span>
+                  <span class="combine-max-denom">/ 100</span>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem;">
+                <div class="stat-chip">
+                  <div class="stat-chip-label" id="resStat1Label">Peak Metric</div>
+                  <div class="stat-chip-val" id="resStat1Val">31.8" (80.8 cm)</div>
+                </div>
+                <div class="stat-chip">
+                  <div class="stat-chip-label" id="resStat2Label">Estimated Power</div>
+                  <div class="stat-chip-val" id="resStat2Val">3,420 W</div>
+                </div>
+                <div class="stat-chip">
+                  <div class="stat-chip-label" id="resStat3Label">Global Percentile</div>
+                  <div class="stat-chip-val" id="resStat3Val" style="color: var(--neon-cyan)">97.4th %</div>
+                </div>
+              </div>
+
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1rem;" id="resCoachingQuote">
+                "Outstanding rate of force development (RFD). Joint alignment during loading shows elite neuromuscular co-activation."
+              </p>
+
+              <!-- Excel Export & Graph Buttons -->
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn-primary-glow" id="btnExportActiveExcel">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  Export Report to Excel (.csv)
+                </button>
+                <button class="btn-secondary" id="btnViewGraphsTab">
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                  View Telemetry Graphs & History
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 2: ANALYTICS & EXCEL REPORTS ==================== -->
+          <section class="view-section" id="view-analytics-reports">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+              <div>
+                <h2 style="font-family: var(--font-heading); font-size: 1.45rem;">Exercise Telemetry Analytics & Excel Reports</h2>
+                <p style="font-size: 0.82rem; color: var(--text-secondary);">Kinematic waveforms, rep-by-rep metrics, and local Excel-stored session telemetry.</p>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn-primary-glow" id="btnDownloadCurrentExcelTop" style="font-size: 0.82rem; padding: 7px 16px;">
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  Export Active Drill Excel
+                </button>
+                <button class="btn-secondary" id="btnDownloadAthleteDossierTop" style="font-size: 0.82rem; padding: 7px 14px;" title="Download personal athlete dossier with historical combine data">
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                  Export Athlete CSV Dossier
+                </button>
+                <button class="btn-secondary" id="btnExportMasterExcel" style="font-size: 0.82rem; padding: 7px 14px;">
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                  Export All Sessions (Master Excel)
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Workout Quick Summary -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="hero-tag" style="color: var(--neon-green)">CURRENT ANALYZED WORKOUT</span>
+                <h3 style="font-family: var(--font-heading); font-size: 1.25rem;" id="rptActiveDrillTitle">Vertical Jump Assessment</h3>
+                <div style="font-size: 0.78rem; color: var(--text-muted);" id="rptActiveTimestamp">Recorded: Today at Live Session</div>
+              </div>
+              <div style="display: flex; gap: 1.25rem; align-items: center;">
+                <div>
+                  <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Combine Score</div>
+                  <div style="font-family: var(--font-heading); font-size: 1.7rem; font-weight: 900; color: var(--neon-green); line-height: 1;" id="rptScoreNum">94</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Primary Metric</div>
+                  <div style="font-family: var(--font-heading); font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1;" id="rptMetricNum">31.8"</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Percentile</div>
+                  <div style="font-family: var(--font-heading); font-size: 1.7rem; font-weight: 800; color: var(--neon-cyan); line-height: 1;" id="rptPercentileNum">97.4%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two Side-by-Side Graphs -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+              <!-- Graph 1: Joint Angle Kinematic Timeline -->
+              <div class="stage-card" style="padding: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <h4 style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--neon-green);">
+                    Joint Kinematic Waveform (° Angle over Time)
+                  </h4>
+                  <span class="kpi-badge" style="font-size: 0.65rem;">Depth Inflections</span>
+                </div>
+                <div style="width: 100%; height: 210px;" id="angleGraphContainer">
+                  <!-- Rendered by telemetry-graph.js -->
+                </div>
+              </div>
+
+              <!-- Graph 2: Power / Force Output Bar Chart -->
+              <div class="stage-card" style="padding: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <h4 style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--neon-cyan);">
+                    Rep-by-Rep Estimated Power (Watts)
+                  </h4>
+                  <span class="kpi-badge" style="font-size: 0.65rem; color: var(--neon-cyan);">Work Output</span>
+                </div>
+                <div style="width: 100%; height: 210px;" id="powerGraphContainer">
+                  <!-- Rendered by telemetry-graph.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Rep-by-Rep Telemetry Data Table -->
+            <div class="stage-card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700;">
+                  Rep-by-Rep Kinematic Telemetry Breakdown
+                </h4>
+                <span style="font-size: 0.72rem; color: var(--text-muted)">Stored for Excel Export</span>
+              </div>
+
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem;" id="repTelemetryTable">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); text-align: left;">
+                      <th style="padding: 8px;">Rep #</th>
+                      <th style="padding: 8px;">Time (s)</th>
+                      <th style="padding: 8px;">Peak Angle</th>
+                      <th style="padding: 8px;">Metric Telemetry</th>
+                      <th style="padding: 8px;">Est. Power</th>
+                      <th style="padding: 8px;">Form Rating</th>
+                      <th style="padding: 8px;">L/R Symmetry</th>
+                      <th style="padding: 8px;">Rep Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="repTelemetryTableBody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Stored Sessions History (Excel Log) -->
+            <div class="stage-card" style="padding: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700;">
+                    Stored Exercise Sessions History (Excel Log)
+                  </h4>
+                  <p style="font-size: 0.75rem; color: var(--text-secondary);">Every completed exercise analysis is logged here. Download individually or as a combined Excel sheet.</p>
+                </div>
+                <button class="btn-secondary" id="btnClearHistoryBtn" style="font-size: 0.75rem; padding: 4px 10px;">
+                  Clear Log
+                </button>
+              </div>
+
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem;" id="sessionHistoryTable">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); text-align: left;">
+                      <th style="padding: 8px;">Session ID</th>
+                      <th style="padding: 8px;">Date & Time</th>
+                      <th style="padding: 8px;">Exercise</th>
+                      <th style="padding: 8px;">Score</th>
+                      <th style="padding: 8px;">Primary Metric</th>
+                      <th style="padding: 8px;">Form Symmetry</th>
+                      <th style="padding: 8px; text-align: right;">Excel Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sessionHistoryTableBody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+        </div>
+        <div class="mobile-home-indicator"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
